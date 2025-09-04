@@ -1,0 +1,535 @@
+Terminales no usados en la gramática
+
+    '*'
+    '/'
+
+
+Gramática
+
+    0 $accept: s $end
+
+    1 s: lSentencia
+
+    2 lSentencia: lSentencia sentencia ';'
+    3           | sentencia ';'
+
+    4 sentencia: imprimir
+    5          | bloque
+    6          | declaracion_var
+
+    7 lista_Expr: lista_Expr ',' expr
+    8           | expr
+
+    9 imprimir: TOKEN_PRINT '(' lista_Expr ')'
+
+   10 bloque: '{' lSentencia '}'
+
+   11 declaracion_var: tipoPrimitivo TOKEN_IDENTIFIER
+   12                | tipoPrimitivo TOKEN_IDENTIFIER '=' expr
+
+   13 expr: expr '+' expr
+   14     | expr '-' expr
+   15     | '(' expr ')'
+   16     | '-' expr
+   17     | primitivo
+   18     | TOKEN_IDENTIFIER
+
+   19 primitivo: TOKEN_UNSIGNED_INTEGER
+   20          | TOKEN_STRING
+   21          | TOKEN_REAL
+
+   22 tipoPrimitivo: TOKEN_DINT
+   23              | TOKEN_DFLOAT
+   24              | TOKEN_DSTRING
+
+
+Terminales con las reglas donde aparecen
+
+    $end (0) 0
+    '(' (40) 9 15
+    ')' (41) 9 15
+    '*' (42)
+    '+' (43) 13
+    ',' (44) 7
+    '-' (45) 14 16
+    '/' (47)
+    ';' (59) 2 3
+    '=' (61) 12
+    '{' (123) 10
+    '}' (125) 10
+    error (256)
+    TOKEN_PRINT <string> (258) 9
+    TOKEN_DINT <string> (259) 22
+    TOKEN_DFLOAT <string> (260) 23
+    TOKEN_DSTRING <string> (261) 24
+    TOKEN_UNSIGNED_INTEGER <string> (262) 19
+    TOKEN_REAL <string> (263) 21
+    TOKEN_STRING <string> (264) 20
+    TOKEN_IDENTIFIER <string> (265) 11 12 18
+    NEG (266)
+
+
+No terminales con las reglas donde aparecen
+
+    $accept (23)
+        on left: 0
+    s <nodo> (24)
+        on left: 1
+        on right: 0
+    lSentencia <nodo> (25)
+        on left: 2 3
+        on right: 1 2 10
+    sentencia <nodo> (26)
+        on left: 4 5 6
+        on right: 2 3
+    lista_Expr <nodo> (27)
+        on left: 7 8
+        on right: 7 9
+    imprimir <nodo> (28)
+        on left: 9
+        on right: 4
+    bloque <nodo> (29)
+        on left: 10
+        on right: 5
+    declaracion_var <nodo> (30)
+        on left: 11 12
+        on right: 6
+    expr <nodo> (31)
+        on left: 13 14 15 16 17 18
+        on right: 7 8 12 13 14 15 16
+    primitivo <nodo> (32)
+        on left: 19 20 21
+        on right: 17
+    tipoPrimitivo <tipoDato> (33)
+        on left: 22 23 24
+        on right: 11 12
+
+
+Estado 0
+
+    0 $accept: • s $end
+
+    TOKEN_PRINT    desplazar e ir al estado 1
+    TOKEN_DINT     desplazar e ir al estado 2
+    TOKEN_DFLOAT   desplazar e ir al estado 3
+    TOKEN_DSTRING  desplazar e ir al estado 4
+    '{'            desplazar e ir al estado 5
+
+    s                ir al estado 6
+    lSentencia       ir al estado 7
+    sentencia        ir al estado 8
+    imprimir         ir al estado 9
+    bloque           ir al estado 10
+    declaracion_var  ir al estado 11
+    tipoPrimitivo    ir al estado 12
+
+
+Estado 1
+
+    9 imprimir: TOKEN_PRINT • '(' lista_Expr ')'
+
+    '('  desplazar e ir al estado 13
+
+
+Estado 2
+
+   22 tipoPrimitivo: TOKEN_DINT •
+
+    $default  reduce usando la regla 22 (tipoPrimitivo)
+
+
+Estado 3
+
+   23 tipoPrimitivo: TOKEN_DFLOAT •
+
+    $default  reduce usando la regla 23 (tipoPrimitivo)
+
+
+Estado 4
+
+   24 tipoPrimitivo: TOKEN_DSTRING •
+
+    $default  reduce usando la regla 24 (tipoPrimitivo)
+
+
+Estado 5
+
+   10 bloque: '{' • lSentencia '}'
+
+    TOKEN_PRINT    desplazar e ir al estado 1
+    TOKEN_DINT     desplazar e ir al estado 2
+    TOKEN_DFLOAT   desplazar e ir al estado 3
+    TOKEN_DSTRING  desplazar e ir al estado 4
+    '{'            desplazar e ir al estado 5
+
+    lSentencia       ir al estado 14
+    sentencia        ir al estado 8
+    imprimir         ir al estado 9
+    bloque           ir al estado 10
+    declaracion_var  ir al estado 11
+    tipoPrimitivo    ir al estado 12
+
+
+Estado 6
+
+    0 $accept: s • $end
+
+    $end  desplazar e ir al estado 15
+
+
+Estado 7
+
+    1 s: lSentencia •
+    2 lSentencia: lSentencia • sentencia ';'
+
+    TOKEN_PRINT    desplazar e ir al estado 1
+    TOKEN_DINT     desplazar e ir al estado 2
+    TOKEN_DFLOAT   desplazar e ir al estado 3
+    TOKEN_DSTRING  desplazar e ir al estado 4
+    '{'            desplazar e ir al estado 5
+
+    $default  reduce usando la regla 1 (s)
+
+    sentencia        ir al estado 16
+    imprimir         ir al estado 9
+    bloque           ir al estado 10
+    declaracion_var  ir al estado 11
+    tipoPrimitivo    ir al estado 12
+
+
+Estado 8
+
+    3 lSentencia: sentencia • ';'
+
+    ';'  desplazar e ir al estado 17
+
+
+Estado 9
+
+    4 sentencia: imprimir •
+
+    $default  reduce usando la regla 4 (sentencia)
+
+
+Estado 10
+
+    5 sentencia: bloque •
+
+    $default  reduce usando la regla 5 (sentencia)
+
+
+Estado 11
+
+    6 sentencia: declaracion_var •
+
+    $default  reduce usando la regla 6 (sentencia)
+
+
+Estado 12
+
+   11 declaracion_var: tipoPrimitivo • TOKEN_IDENTIFIER
+   12                | tipoPrimitivo • TOKEN_IDENTIFIER '=' expr
+
+    TOKEN_IDENTIFIER  desplazar e ir al estado 18
+
+
+Estado 13
+
+    9 imprimir: TOKEN_PRINT '(' • lista_Expr ')'
+
+    TOKEN_UNSIGNED_INTEGER  desplazar e ir al estado 19
+    TOKEN_REAL              desplazar e ir al estado 20
+    TOKEN_STRING            desplazar e ir al estado 21
+    TOKEN_IDENTIFIER        desplazar e ir al estado 22
+    '-'                     desplazar e ir al estado 23
+    '('                     desplazar e ir al estado 24
+
+    lista_Expr  ir al estado 25
+    expr        ir al estado 26
+    primitivo   ir al estado 27
+
+
+Estado 14
+
+    2 lSentencia: lSentencia • sentencia ';'
+   10 bloque: '{' lSentencia • '}'
+
+    TOKEN_PRINT    desplazar e ir al estado 1
+    TOKEN_DINT     desplazar e ir al estado 2
+    TOKEN_DFLOAT   desplazar e ir al estado 3
+    TOKEN_DSTRING  desplazar e ir al estado 4
+    '{'            desplazar e ir al estado 5
+    '}'            desplazar e ir al estado 28
+
+    sentencia        ir al estado 16
+    imprimir         ir al estado 9
+    bloque           ir al estado 10
+    declaracion_var  ir al estado 11
+    tipoPrimitivo    ir al estado 12
+
+
+Estado 15
+
+    0 $accept: s $end •
+
+    $default  aceptar
+
+
+Estado 16
+
+    2 lSentencia: lSentencia sentencia • ';'
+
+    ';'  desplazar e ir al estado 29
+
+
+Estado 17
+
+    3 lSentencia: sentencia ';' •
+
+    $default  reduce usando la regla 3 (lSentencia)
+
+
+Estado 18
+
+   11 declaracion_var: tipoPrimitivo TOKEN_IDENTIFIER •
+   12                | tipoPrimitivo TOKEN_IDENTIFIER • '=' expr
+
+    '='  desplazar e ir al estado 30
+
+    $default  reduce usando la regla 11 (declaracion_var)
+
+
+Estado 19
+
+   19 primitivo: TOKEN_UNSIGNED_INTEGER •
+
+    $default  reduce usando la regla 19 (primitivo)
+
+
+Estado 20
+
+   21 primitivo: TOKEN_REAL •
+
+    $default  reduce usando la regla 21 (primitivo)
+
+
+Estado 21
+
+   20 primitivo: TOKEN_STRING •
+
+    $default  reduce usando la regla 20 (primitivo)
+
+
+Estado 22
+
+   18 expr: TOKEN_IDENTIFIER •
+
+    $default  reduce usando la regla 18 (expr)
+
+
+Estado 23
+
+   16 expr: '-' • expr
+
+    TOKEN_UNSIGNED_INTEGER  desplazar e ir al estado 19
+    TOKEN_REAL              desplazar e ir al estado 20
+    TOKEN_STRING            desplazar e ir al estado 21
+    TOKEN_IDENTIFIER        desplazar e ir al estado 22
+    '-'                     desplazar e ir al estado 23
+    '('                     desplazar e ir al estado 24
+
+    expr       ir al estado 31
+    primitivo  ir al estado 27
+
+
+Estado 24
+
+   15 expr: '(' • expr ')'
+
+    TOKEN_UNSIGNED_INTEGER  desplazar e ir al estado 19
+    TOKEN_REAL              desplazar e ir al estado 20
+    TOKEN_STRING            desplazar e ir al estado 21
+    TOKEN_IDENTIFIER        desplazar e ir al estado 22
+    '-'                     desplazar e ir al estado 23
+    '('                     desplazar e ir al estado 24
+
+    expr       ir al estado 32
+    primitivo  ir al estado 27
+
+
+Estado 25
+
+    7 lista_Expr: lista_Expr • ',' expr
+    9 imprimir: TOKEN_PRINT '(' lista_Expr • ')'
+
+    ','  desplazar e ir al estado 33
+    ')'  desplazar e ir al estado 34
+
+
+Estado 26
+
+    8 lista_Expr: expr •
+   13 expr: expr • '+' expr
+   14     | expr • '-' expr
+
+    '+'  desplazar e ir al estado 35
+    '-'  desplazar e ir al estado 36
+
+    $default  reduce usando la regla 8 (lista_Expr)
+
+
+Estado 27
+
+   17 expr: primitivo •
+
+    $default  reduce usando la regla 17 (expr)
+
+
+Estado 28
+
+   10 bloque: '{' lSentencia '}' •
+
+    $default  reduce usando la regla 10 (bloque)
+
+
+Estado 29
+
+    2 lSentencia: lSentencia sentencia ';' •
+
+    $default  reduce usando la regla 2 (lSentencia)
+
+
+Estado 30
+
+   12 declaracion_var: tipoPrimitivo TOKEN_IDENTIFIER '=' • expr
+
+    TOKEN_UNSIGNED_INTEGER  desplazar e ir al estado 19
+    TOKEN_REAL              desplazar e ir al estado 20
+    TOKEN_STRING            desplazar e ir al estado 21
+    TOKEN_IDENTIFIER        desplazar e ir al estado 22
+    '-'                     desplazar e ir al estado 23
+    '('                     desplazar e ir al estado 24
+
+    expr       ir al estado 37
+    primitivo  ir al estado 27
+
+
+Estado 31
+
+   13 expr: expr • '+' expr
+   14     | expr • '-' expr
+   16     | '-' expr •
+
+    $default  reduce usando la regla 16 (expr)
+
+
+Estado 32
+
+   13 expr: expr • '+' expr
+   14     | expr • '-' expr
+   15     | '(' expr • ')'
+
+    '+'  desplazar e ir al estado 35
+    '-'  desplazar e ir al estado 36
+    ')'  desplazar e ir al estado 38
+
+
+Estado 33
+
+    7 lista_Expr: lista_Expr ',' • expr
+
+    TOKEN_UNSIGNED_INTEGER  desplazar e ir al estado 19
+    TOKEN_REAL              desplazar e ir al estado 20
+    TOKEN_STRING            desplazar e ir al estado 21
+    TOKEN_IDENTIFIER        desplazar e ir al estado 22
+    '-'                     desplazar e ir al estado 23
+    '('                     desplazar e ir al estado 24
+
+    expr       ir al estado 39
+    primitivo  ir al estado 27
+
+
+Estado 34
+
+    9 imprimir: TOKEN_PRINT '(' lista_Expr ')' •
+
+    $default  reduce usando la regla 9 (imprimir)
+
+
+Estado 35
+
+   13 expr: expr '+' • expr
+
+    TOKEN_UNSIGNED_INTEGER  desplazar e ir al estado 19
+    TOKEN_REAL              desplazar e ir al estado 20
+    TOKEN_STRING            desplazar e ir al estado 21
+    TOKEN_IDENTIFIER        desplazar e ir al estado 22
+    '-'                     desplazar e ir al estado 23
+    '('                     desplazar e ir al estado 24
+
+    expr       ir al estado 40
+    primitivo  ir al estado 27
+
+
+Estado 36
+
+   14 expr: expr '-' • expr
+
+    TOKEN_UNSIGNED_INTEGER  desplazar e ir al estado 19
+    TOKEN_REAL              desplazar e ir al estado 20
+    TOKEN_STRING            desplazar e ir al estado 21
+    TOKEN_IDENTIFIER        desplazar e ir al estado 22
+    '-'                     desplazar e ir al estado 23
+    '('                     desplazar e ir al estado 24
+
+    expr       ir al estado 41
+    primitivo  ir al estado 27
+
+
+Estado 37
+
+   12 declaracion_var: tipoPrimitivo TOKEN_IDENTIFIER '=' expr •
+   13 expr: expr • '+' expr
+   14     | expr • '-' expr
+
+    '+'  desplazar e ir al estado 35
+    '-'  desplazar e ir al estado 36
+
+    $default  reduce usando la regla 12 (declaracion_var)
+
+
+Estado 38
+
+   15 expr: '(' expr ')' •
+
+    $default  reduce usando la regla 15 (expr)
+
+
+Estado 39
+
+    7 lista_Expr: lista_Expr ',' expr •
+   13 expr: expr • '+' expr
+   14     | expr • '-' expr
+
+    '+'  desplazar e ir al estado 35
+    '-'  desplazar e ir al estado 36
+
+    $default  reduce usando la regla 7 (lista_Expr)
+
+
+Estado 40
+
+   13 expr: expr • '+' expr
+   13     | expr '+' expr •
+   14     | expr • '-' expr
+
+    $default  reduce usando la regla 13 (expr)
+
+
+Estado 41
+
+   13 expr: expr • '+' expr
+   14     | expr • '-' expr
+   14     | expr '-' expr •
+
+    $default  reduce usando la regla 14 (expr)
